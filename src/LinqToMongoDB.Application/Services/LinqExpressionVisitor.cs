@@ -234,6 +234,14 @@ public sealed class LinqExpressionVisitor
             return new FieldReference(path);
         }
 
+        // Handle Convert(member) — e.g., boxing to object in some expression trees
+        if (expr is UnaryExpression { NodeType: ExpressionType.Convert } convertMember
+            && convertMember.Operand is MemberExpression innerMember)
+        {
+            string path = BuildMemberPath(innerMember);
+            return new FieldReference(path);
+        }
+
         throw new LinqTranslationException(
             "MemberExpression",
             $"Expected a member access expression but got '{expr.NodeType}'.");
@@ -264,6 +272,14 @@ public sealed class LinqExpressionVisitor
             var compiled = Expression.Lambda(memberExpr).Compile();
             var value = compiled.DynamicInvoke();
             return new ConstantValue(value, memberExpr.Type, options.IncludeValuesInDiagnostics);
+        }
+
+        // Handle implicit numeric conversions: Convert(Constant(50, int), decimal)
+        if (expr is UnaryExpression { NodeType: ExpressionType.Convert } convertExpr)
+        {
+            var compiled = Expression.Lambda(convertExpr).Compile();
+            var value = compiled.DynamicInvoke();
+            return new ConstantValue(value, convertExpr.Type, options.IncludeValuesInDiagnostics);
         }
 
         throw new LinqTranslationException(

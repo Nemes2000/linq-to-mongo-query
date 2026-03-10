@@ -11,7 +11,7 @@ namespace LinqToMongoDB;
 /// and executed only when a terminal async method is called.
 /// GetEnumerator() throws InvalidOperationException — async-only per ADR 0006.
 /// </summary>
-public sealed class MongoQueryable<T> : IQueryable<T>, IQueryProvider
+public sealed class MongoQueryable<T> : IQueryable<T>, IOrderedQueryable<T>, IQueryProvider
 {
     private readonly IMongoCollection<T> _collection;
     private readonly LinqToMongoDbOptions _options;
