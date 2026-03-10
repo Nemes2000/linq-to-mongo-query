@@ -1,0 +1,19 @@
+{
+  "name": "image-viewer",
+  "version": "1.0.0",
+  "description": "A powerful local image viewer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:unit": "jest tests/utils.test.js",
+    "test:ui": "playwright test tests/ui.test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sharp": "^0.33.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "jest": "^29.7.0"
+  }
+}

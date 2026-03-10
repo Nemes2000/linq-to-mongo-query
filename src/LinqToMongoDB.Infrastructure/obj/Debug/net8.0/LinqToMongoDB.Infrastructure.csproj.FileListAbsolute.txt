@@ -1,0 +1,17 @@
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.csproj.AssemblyReference.cache
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.AssemblyInfoInputs.cache
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.AssemblyInfo.cs
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.csproj.CoreCompileInputs.cache
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Infrastructure.deps.json
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Infrastructure.dll
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Infrastructure.pdb
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Application.dll
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Domain.dll
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Domain.pdb
+/workspace/src/LinqToMongoDB.Infrastructure/bin/Debug/net8.0/LinqToMongoDB.Application.pdb
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMo.335C8861.Up2Date
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.dll
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/refint/LinqToMongoDB.Infrastructure.dll
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/LinqToMongoDB.Infrastructure.pdb
+/workspace/src/LinqToMongoDB.Infrastructure/obj/Debug/net8.0/ref/LinqToMongoDB.Infrastructure.dll

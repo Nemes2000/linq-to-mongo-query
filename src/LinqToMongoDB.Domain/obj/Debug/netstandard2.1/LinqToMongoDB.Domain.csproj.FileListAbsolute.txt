@@ -1,0 +1,9 @@
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.AssemblyInfoInputs.cache
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.AssemblyInfo.cs
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.csproj.CoreCompileInputs.cache
+/workspace/src/LinqToMongoDB.Domain/bin/Debug/netstandard2.1/LinqToMongoDB.Domain.deps.json
+/workspace/src/LinqToMongoDB.Domain/bin/Debug/netstandard2.1/LinqToMongoDB.Domain.dll
+/workspace/src/LinqToMongoDB.Domain/bin/Debug/netstandard2.1/LinqToMongoDB.Domain.pdb
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.dll
+/workspace/src/LinqToMongoDB.Domain/obj/Debug/netstandard2.1/LinqToMongoDB.Domain.pdb

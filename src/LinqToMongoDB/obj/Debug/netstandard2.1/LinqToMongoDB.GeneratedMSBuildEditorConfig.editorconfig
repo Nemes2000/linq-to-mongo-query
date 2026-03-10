@@ -1,0 +1,5 @@
+is_global = true
+build_property.RootNamespace = LinqToMongoDB
+build_property.ProjectDir = /workspace/src/LinqToMongoDB/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 

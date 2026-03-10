@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>LinqToMongoDB</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Translate .NET LINQ expression trees into optimal MongoDB driver calls at runtime.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" Version="2.19.0" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LinqToMongoDB.Domain\LinqToMongoDB.Domain.csproj" />
+    <ProjectReference Include="..\LinqToMongoDB.Application\LinqToMongoDB.Application.csproj" />
+    <ProjectReference Include="..\LinqToMongoDB.Infrastructure\LinqToMongoDB.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
