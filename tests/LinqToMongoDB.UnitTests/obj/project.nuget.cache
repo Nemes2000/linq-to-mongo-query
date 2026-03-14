@@ -1,12 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "MUjo+byDoEQ=",
+  "dgSpecHash": "fHycBrvhfi0=",
   "success": true,
   "projectFilePath": "/workspace/tests/LinqToMongoDB.UnitTests/LinqToMongoDB.UnitTests.csproj",
   "expectedPackageFiles": [
     "/home/vscode/.nuget/packages/awssdk.core/3.7.100.14/awssdk.core.3.7.100.14.nupkg.sha512",
     "/home/vscode/.nuget/packages/awssdk.securitytoken/3.7.100.14/awssdk.securitytoken.3.7.100.14.nupkg.sha512",
     "/home/vscode/.nuget/packages/castle.core/5.1.1/castle.core.5.1.1.nupkg.sha512",
+    "/home/vscode/.nuget/packages/coverlet.collector/6.0.2/coverlet.collector.6.0.2.nupkg.sha512",
+    "/home/vscode/.nuget/packages/coverlet.msbuild/6.0.2/coverlet.msbuild.6.0.2.nupkg.sha512",
     "/home/vscode/.nuget/packages/dnsclient/1.6.1/dnsclient.1.6.1.nupkg.sha512",
     "/home/vscode/.nuget/packages/fluentassertions/6.12.1/fluentassertions.6.12.1.nupkg.sha512",
     "/home/vscode/.nuget/packages/microsoft.codecoverage/17.11.1/microsoft.codecoverage.17.11.1.nupkg.sha512",

@@ -5,19 +5,18 @@
   },
   "remoteUser": "vscode",
   "mounts": [
-    // This connects your host's Claude config to the container
-    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
+    // Staging mount — host ~/.claude copied into container on create, not live-mounted
+    "source=${localEnv:HOME}/.claude,target=/tmp/host-claude,type=bind,readonly",
     // Named volume shadows /workspace/.claude so it never appears on the host
     "source=claude-project-settings,target=/workspace/.claude,type=volume",
     // Expose the project .claude folder at a side path so onCreateCommand can copy it
     "source=${localWorkspaceFolder}/.claude,target=/project-claude,type=bind,readonly"
   ],
-  "onCreateCommand": "sudo chown -R vscode /workspace/.claude && cp -r /project-claude/. /workspace/.claude/ && printf '{\\n  \"permissions\": {\\n    \"allow\": [\\n      \"Bash(*)\",\\n      \"Read(*)\",\\n      \"Write(*)\",\\n      \"Edit(*)\",\\n      \"Glob(*)\",\\n      \"Grep(*)\",\\n      \"WebFetch(*)\",\\n      \"WebSearch(*)\",\\n      \"TodoWrite(*)\",\\n      \"Agent(*)\",\\n      \"NotebookEdit(*)\"\\n    ]\\n  }\\n}\\n' > /workspace/.claude/settings.local.json",
+  "onCreateCommand": "mkdir -p /home/vscode/.claude && cp -r /tmp/host-claude/hooks /tmp/host-claude/skills /tmp/host-claude/rules /tmp/host-claude/settings.json /tmp/host-claude/statusline-command.sh /tmp/host-claude/.credentials.json /home/vscode/.claude/ && sudo chown -R vscode /workspace/.claude && cp -r /tmp/host-claude/hooks /tmp/host-claude/skills /tmp/host-claude/rules /workspace/.claude/ && cp -r /project-claude/. /workspace/.claude/ && printf '{\\n  \"permissions\": {\\n    \"allow\": [\\n      \"Bash(*)\",\\n      \"Read(*)\",\\n      \"Write(*)\",\\n      \"Edit(*)\",\\n      \"Glob(*)\",\\n      \"Grep(*)\",\\n      \"WebFetch(*)\",\\n      \"WebSearch(*)\",\\n      \"TodoWrite(*)\",\\n      \"Agent(*)\",\\n      \"NotebookEdit(*)\"\\n    ]\\n  }\\n}\\n' > /workspace/.claude/settings.local.json",
   "runArgs": ["--privileged", "--cap-add=NET_ADMIN"],
   // KEY SECURITY: Only mount the project folder, NOT your whole home directory
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "workspaceFolder": "/workspace",
-  // Runs the firewall and sets up the "YOLO" alias on start
   "containerEnv": {
     "CLAUDE_CODE_AUTO_APPROVE": "true",
     "CLAUDE_CODE_USE_DANGEROUSLY_SKIP_PERMISSIONS": "true"

@@ -83,6 +83,8 @@ The internal `IQueryable<T>` / `IQueryProvider` implementation. Consumers receiv
 internal sealed class MongoQueryable<T> : IQueryable<T>, IQueryProvider, IOrderedQueryable<T>
 ```
 
+**Why `IOrderedQueryable<T>`:** The standard `Queryable.OrderBy` and `Queryable.ThenBy` extension methods cast the result of `IQueryProvider.CreateQuery<T>()` to `IOrderedQueryable<T>` internally before returning it. `MongoQueryable<T>` implements this interface so that sort chaining works without a runtime `InvalidCastException`. Consumers always receive `IQueryable<T>` — the cast is transparent.
+
 **`IQueryProvider` contract:**
 - `CreateQuery<TElement>(Expression expression)` — called by LINQ operator methods; wraps the new expression in a fresh `MongoQueryable<TElement>`. Never executes I/O.
 - `Execute<TResult>(Expression expression)` — called by LINQ synchronous terminals (`First()`, `Single()`, etc.); throws `InvalidOperationException` with message: `"LinqToMongoDB does not support synchronous execution. Use ToListAsync, FirstOrDefaultAsync, or CountAsync instead."` This is by design (ADR 0006).
@@ -497,6 +499,10 @@ Within `Where` and `Select`, the following C# expression constructs are supporte
 | `string.IsNullOrEmpty(x.Field)` | `{ $or: [ { field: null }, { field: "" } ] }` |
 | `Enumerable.Contains(collection, x.Field)` / `collection.Contains(x.Field)` | `{ field: { $in: [...] } }` |
 | `Array.Contains` / `List.Contains` | `{ field: { $in: [...] } }` |
+
+### Implicit numeric type widening
+
+The C# compiler inserts `Convert` nodes in expression trees when an integer literal is compared to a wider numeric type (e.g. `o.Amount > 50` where `Amount` is `decimal` — the literal `50` becomes `Convert(Constant(50, Int32), Decimal)`). The expression visitor handles these `UnaryExpression(Convert)` nodes by compiling and evaluating the subexpression to produce the correctly typed constant. Consumers do **not** need to suffix literals (e.g. `50m`) for comparisons involving `decimal`, `long`, `double`, or `float` fields — the widening is transparent.
 
 ### Not supported in predicates (throws `LinqTranslationException`)
 - Arbitrary method calls (e.g. `x.Name.ToLower() == "foo"` — use case-insensitive regex instead)

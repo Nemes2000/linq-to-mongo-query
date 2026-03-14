@@ -74,6 +74,13 @@
 | `PlanQuery` | Accepts a `QueryIR`, applies rewrite rules (`MatchHoistingRule`, `ProjectCollapsingRule`), and returns a `QueryPlan` with `ExecutionStrategy` (`Find` | `Aggregate` | `Scalar`). |
 | `BuildDiagnosticsPayload` | Accepts a `QueryPlan` and produces a `DiagnosticsPayload` (safe string form of the IR + strategy + duration) for delivery to `ILinqToMongoDbDiagnostics`. |
 
+**Expression visitor — implicit conversion handling:**
+
+The `LinqExpressionVisitor` handles `UnaryExpression(ExpressionType.Convert)` nodes that the C# compiler inserts automatically for implicit numeric widening (e.g. comparing `decimal Amount` to an `int` literal such as `o.Amount > 50` produces `Convert(Constant(50, Int32), Decimal)` in the expression tree):
+
+- **`VisitConstant`**: When the expression passed is a `Convert`-wrapped constant, the visitor compiles and evaluates the subexpression (`Expression.Lambda(convertExpr).Compile().DynamicInvoke()`) to obtain the correctly typed value. This ensures `ConstantValue` is created with the widened type (`Decimal`, `Int64`, `Double`, etc.) rather than the original narrower type, so the generated MongoDB filter uses the correct BSON type.
+- **`VisitMember`**: When the expression is a `Convert`-wrapped member access, the visitor unwraps the inner `MemberExpression` and proceeds normally. This handles edge cases where the compiler wraps property access in a conversion node for type compatibility.
+
 **Rewrite rules (applied in order):**
 1. `MatchHoistingRule` — moves `FilterNode` stages as early as possible in the pipeline (before `$sort`, `$project`).
 2. `ProjectCollapsingRule` — merges consecutive `ProjectionNode` stages into one `$project` stage.

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Translate .NET LINQ expression trees into optimal MongoDB driver calls at runtime" +
     ".")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+415d710c600c16927842689ddd2bd664908eb271")]
 [assembly: System.Reflection.AssemblyProductAttribute("LinqToMongoDB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LinqToMongoDB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

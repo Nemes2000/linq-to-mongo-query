@@ -1,17 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(*)",
-      "Read(*)",
-      "Write(*)",
-      "Edit(*)",
-      "Glob(*)",
-      "Grep(*)",
-      "WebFetch(*)",
-      "WebSearch(*)",
-      "TodoWrite(*)",
-      "Agent(*)",
-      "NotebookEdit(*)"
+      "Bash(echo '{\"model\":{\"display_name\":\"Claude Sonnet 4.6\"},\"context_window\":{\"used_percentage\":15}}' | bash /data/programing/claude/.claude/statusline-command.sh)",
+      "Bash(echo '{\"model\":{\"display_name\":\"Claude Sonnet 4.6\"},\"context_window\":{\"used_percentage\":42}}' | bash /data/programing/claude/.claude/statusline-command.sh)",
+      "Bash(cp -r /data/programing/claude/.claude/rules /home/nemes/.claude/rules && cp -r /data/programing/claude/.claude/skills /home/nemes/.claude/skills && mkdir -p /home/nemes/.claude/hooks && cp /data/programing/claude/.claude/hooks/preuse-bash.sh /home/nemes/.claude/hooks/preuse-bash.sh && cp /data/programing/claude/.claude/statusline-command.sh /home/nemes/.claude/statusline-command.sh && echo \"done\")"
     ]
   }
 }

@@ -127,3 +127,4 @@
 /workspace/tests/LinqToMongoDB.UnitTests/obj/Debug/net8.0/LinqToMongoDB.UnitTests.pdb
 /workspace/tests/LinqToMongoDB.UnitTests/obj/Debug/net8.0/LinqToMongoDB.UnitTests.genruntimeconfig.cache
 /workspace/tests/LinqToMongoDB.UnitTests/obj/Debug/net8.0/ref/LinqToMongoDB.UnitTests.dll
+/workspace/tests/LinqToMongoDB.UnitTests/bin/Debug/net8.0/CoverletSourceRootsMapping_LinqToMongoDB.UnitTests

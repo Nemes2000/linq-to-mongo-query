@@ -210,9 +210,11 @@ classDiagram
         +QueryIR Visit(Expression expression, LinqToMongoDbOptions options)
         -FilterNode VisitBinary(BinaryExpression node)
         -FilterNode VisitMethodCall(MethodCallExpression node)
-        -FieldReference VisitMember(MemberExpression node)
-        -ConstantValue VisitConstant(ConstantExpression node)
+        -FieldReference VisitMember(Expression node)
+        -ConstantValue VisitConstant(Expression node)
         -int MeasureDepth(Expression expression)
+        %% VisitMember: unwraps Convert(MemberExpression) for implicit type-cast edges
+        %% VisitConstant: evaluates Convert(Constant(...)) to widen int→decimal/long/double etc.
     }
 
     class IRewriteRule {
@@ -326,6 +328,7 @@ classDiagram
         +Type ElementType
         +IEnumerator~T~ GetEnumerator()
         %% GetEnumerator() throws InvalidOperationException — no sync materialisation (ADR 0006)
+        %% Implements IOrderedQueryable~T~ so Queryable.OrderBy/ThenBy cast succeeds (ADR 0002)
     }
 
     class MongoCollectionExtensions {

@@ -63,6 +63,7 @@ Use a Roslyn source generator or interceptor (C# 12 intercept attribute) to tran
 - The `IQueryProvider` must be registered as a singleton or stateless object — it holds no per-query state. Query state lives on the `IQueryable<T>` expression tree itself.
 - Async support requires the library to expose its own `IAsyncQueryProvider` extension (following the pattern of EF Core's `EntityFrameworkQueryableExtensions`) since `IQueryProvider` is synchronous by design.
 - The `MongoQueryable<T>` type is an implementation detail and should not appear in the public API surface beyond the return type of `AsLinqQueryable()`.
+- `MongoQueryable<T>` must implement `IOrderedQueryable<T>` in addition to `IQueryable<T>`. The standard `Queryable.OrderBy` / `Queryable.ThenBy` extension methods internally cast the result of `IQueryProvider.CreateQuery<T>()` to `IOrderedQueryable<T>` before returning it to the caller. Without this interface, sort chaining (`OrderBy(...).ThenBy(...)`) fails at runtime with an `InvalidCastException`. The interface adds no behavioural obligations beyond the cast — the provider implementation is identical.
 
 ---
 

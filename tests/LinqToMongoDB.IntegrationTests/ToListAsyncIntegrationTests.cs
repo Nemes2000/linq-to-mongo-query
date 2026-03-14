@@ -190,6 +190,54 @@ public sealed class ToListAsyncIntegrationTests : IntegrationTestBase
         result.Should().BeEmpty();
     }
 
+    /// <summary>
+    /// Regression: decimal fields stored as Decimal128 must sort numerically, not
+    /// lexicographically. Without [BsonRepresentation(BsonType.Decimal128)], the
+    /// driver stores decimals as strings and "100" sorts before "29" alphabetically.
+    /// </summary>
+    [SkippableFact]
+    public async Task ToListAsync_WithOrderBy_SortsDecimalNumerically()
+    {
+        var col = await SeedAsync(
+            new OrderDocument { Amount = 100 },
+            new OrderDocument { Amount = 29 },
+            new OrderDocument { Amount = 400 });
+
+        var result = await col.AsLinqQueryable()
+            .OrderBy(o => o.Amount)
+            .ToListAsync();
+
+        result.Select(o => o.Amount).Should().BeEquivalentTo(
+            new[] { 29m, 100m, 400m },
+            opts => opts.WithStrictOrdering());
+    }
+
+    /// <summary>
+    /// Regression: compound range filter (>= x && <= y) on a Decimal128 field must
+    /// return matching documents. If the field is not stored as Decimal128, the
+    /// BsonValue comparison type mismatches and returns empty results.
+    /// </summary>
+    [SkippableFact]
+    public async Task ToListAsync_WithCompoundRangeFilter_ReturnsMatchingDocuments()
+    {
+        var col = await SeedAsync(
+            new OrderDocument { Amount = 10 },
+            new OrderDocument { Amount = 50 },
+            new OrderDocument { Amount = 100 },
+            new OrderDocument { Amount = 200 },
+            new OrderDocument { Amount = 500 });
+
+        var result = await col.AsLinqQueryable()
+            .Where(o => o.Amount >= 50 && o.Amount <= 200)
+            .OrderBy(o => o.Amount)
+            .ToListAsync();
+
+        result.Should().HaveCount(3);
+        result.Select(o => o.Amount).Should().BeEquivalentTo(
+            new[] { 50m, 100m, 200m },
+            opts => opts.WithStrictOrdering());
+    }
+
     [SkippableFact]
     public async Task ToListAsync_WithNotFilter_ExcludesMatches()
     {
